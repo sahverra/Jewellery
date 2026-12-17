@@ -1,0 +1,4210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewellery | Indian Jewellery Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f4f1e8;
+      --paper: #fffef9;
+      --red: #9f6f32;
+      --red2: #c69a5b;
+      --gold: #d6b46a;
+      --navy: #07182f;
+      --navy2: #0d2850;
+      --ink: #172033;
+      --muted: #70798a;
+      --line: #dfe4ea;
+      --teal: #102d55
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      color: var(--ink);
+      background: #fff
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .announcement {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 10px;
+      letter-spacing: 1.8px
+    }
+
+    .site-header {
+      height: 76px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5.5%;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 15px #20140d0a
+    }
+
+    .brand {
+      font: 600 27px 'Cormorant Garamond', serif;
+      letter-spacing: 1.5px;
+      color: var(--navy)
+    }
+
+    .brand span {
+      color: #c69a5b
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 27px
+    }
+
+    .nav a {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #514942
+    }
+
+    .nav a:hover {
+      color: #b78543
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 17px
+    }
+
+    .icon-btn {
+      border: 0;
+      background: none;
+      font-size: 19px;
+      color: var(--navy);
+      position: relative
+    }
+
+    .count {
+      font-size: 9px;
+      background: var(--red);
+      color: white;
+      border-radius: 50%;
+      padding: 2px 5px;
+      position: absolute;
+      top: -8px;
+      right: -9px
+    }
+
+    .book-btn,
+    .btn {
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--red);
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      font-size: 9px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      transition: .25s
+     
+    }
+
+    .book-btn:hover,
+    .btn:hover {
+      background: var(--navy);
+      transform: translateY(-2px)
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 24px;
+      color: var(--navy)
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(5, 18, 38, .96) 0%, rgba(7, 24, 47, .82) 38%, rgba(7, 24, 47, .12) 72%, rgba(7, 24, 47, .08) 100%),
+        url('banner.jpg') 68% 52%/cover no-repeat;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      padding: 55px 8%;
+      overflow: hidden
+    }
+
+    .hero>div:first-child {
+      width: min(48%, 520px);
+      position: relative;
+      z-index: 1
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .hero h1 {
+      font: 500 clamp(42px, 5.2vw, 68px)/1.04 'Cormorant Garamond', serif;
+      margin: 15px 0;
+      color: #fff
+    }
+
+    .hero h1 span {
+      color: #e5c887
+    }
+
+    .hero p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: #d8dbe3;
+      max-width: 390px
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px
+    }
+
+    .outline-btn {
+      border: 1px solid #e5c887;
+      color: #fff;
+      padding: 11px 18px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px
+    }
+
+    .stat strong {
+      font: 600 21px 'Cormorant Garamond';
+      display: block
+    }
+
+    .stat small {
+      font-size: 8px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .hero-visual {
+      display: none
+    }
+
+    .round-note {
+      display: none
+    }
+
+    .section {
+      padding: 82px 7%
+    }
+
+    .section-head {
+      text-align: center;
+      margin: 0 auto 32px
+    }
+
+    .section-head .eyebrow {
+      font-size: 8px
+    }
+
+    .section-head h2 {
+      font: 500 40px 'Cormorant Garamond';
+      color: var(--ink);
+      margin: 7px 0
+    }
+
+    .section-head h2 span {
+      color: #9f6f32
+    }
+
+    .section-head p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    .categories-section {
+      background: var(--cream);
+      position: relative
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px
+    }
+
+    .category-card {
+      background: var(--paper);
+      border: 1px solid #e5dfd2;
+      border-radius: 2px;
+      overflow: hidden;
+      text-align: center;
+      padding: 10px 10px 18px;
+      transition: .25s
+    }
+
+    .category-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px #6c38200d
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px
+    }
+
+    .category-card h3 {
+      font: 500 15px 'Cormorant Garamond';
+      margin: 9px 0 3px
+    }
+
+    .category-card small {
+      font-size: 8px;
+      color: var(--muted)
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 68px;
+      align-items: center
+    }
+
+    .intro-images {
+      height: 420px;
+      position: relative
+    }
+
+    .intro-images .main-img {
+      width: 84%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 5px
+    }
+
+    .intro-images .small-img {
+      position: absolute;
+      width: 38%;
+      height: 170px;
+      object-fit: cover;
+      right: 0;
+      bottom: 0;
+      border: 5px solid white;
+      border-radius: 6px
+    }
+
+    .experience {
+      position: absolute;
+      top: 18px;
+      left: -10px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 14px;
+      font: 15px 'Cormorant Garamond';
+      text-align: center
+    }
+
+    .experience small {
+      display: block;
+      font: 8px 'Manrope';
+      letter-spacing: 1px
+    }
+
+    .intro-copy h2 {
+      font: 500 44px/1.12 'Cormorant Garamond';
+      margin: 10px 0 13px
+    }
+
+    .intro-copy h2 span {
+      color: #9f6f32
+    }
+
+    .intro-copy p {
+      font-size: 11px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 17px
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .feature {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start
+    }
+
+    .feature i {
+      font-style: normal;
+      background: #edf1f7;
+      color: var(--navy2);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none
+    }
+
+    .feature b {
+      font-size: 10px;
+      display: block
+    }
+
+    .feature small {
+      font-size: 9px;
+      color: var(--muted)
+    }
+
+    .collection {
+      background: #fff
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: -8px 0 25px
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 9px 17px;
+      font-size: 9px;
+      color: #61564e
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red)
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px
+    }
+
+    .product-card {
+      border: 1px solid #e5e8ed;
+      background: #fff;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px #32201608;
+      transition: .25s
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px #32201612
+    }
+
+    .product-image {
+      height: 310px;
+      position: relative;
+      background: #f5eee6;
+      overflow: hidden
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.045)
+    }
+
+    .product-label {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: var(--red);
+      color: #fff;
+      padding: 5px 8px;
+      font-size: 8px;
+      letter-spacing: 1px
+    }
+
+    .wish {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      border: 0;
+      background: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 17px;
+      color: #54463d
+    }
+
+    .wish.active {
+      color: var(--red)
+    }
+
+    .product-info {
+      padding: 12px
+    }
+
+    .product-info h3 {
+      font: 500 17px 'Cormorant Garamond'
+    }
+
+    .product-info p {
+      font-size: 9px;
+      color: var(--muted);
+      margin: 5px 0 9px
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red)
+    }
+
+    .add-cart {
+      border: 1px solid #eadbd0;
+      background: white;
+      color: var(--red);
+      padding: 7px 11px;
+      font-size: 9px
+    }
+
+    .add-cart:hover {
+      background: var(--red);
+      color: #fff
+    }
+
+    .center {
+      text-align: center;
+      margin-top: 25px
+    }
+
+    .offer {
+      background: linear-gradient(90deg, #07182fee 0%, #07182fba 55%, #07182f55 100%), url('2ndbanner.png') 58% 55%/cover;
+      min-height: 300px;
+      padding: 58px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      gap: 25px
+    }
+
+    .offer h2 {
+      font: 500 clamp(30px, 4vw, 45px)/1.15 'Cormorant Garamond';
+      max-width: 470px
+    }
+
+    .offer h2 span {
+      color: #e6bd79
+    }
+
+    .offer p {
+      font-size: 10px;
+      color: #e7d9cd;
+      margin-top: 10px
+    }
+
+    .offer .btn {
+      margin-top: 18px;
+      background: var(--gold)
+    }
+
+    .offer-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #b58a4b;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 15px 'Cormorant Garamond';
+      transform: rotate(-12deg);
+      border: 3px solid #ffffff65
+    }
+
+    .gallery {
+      background: var(--navy)
+    }
+
+    .gallery .section-head h2,
+    .gallery .section-head p {
+      color: #fff
+    }
+
+    .gallery .section-head h2 span {
+      color: var(--gold)
+    }
+
+    .gallery .section-head p {
+      color: #bbc7d8
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1fr;
+      grid-template-rows: 150px 150px;
+      gap: 12px
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px
+    }
+
+    .gallery-grid img:first-child {
+      grid-row: span 2
+    }
+
+    .gallery-grid img:last-child {
+      grid-column: span 2
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 64px;
+      align-items: center
+    }
+
+    .story h2 {
+      font: 500 42px 'Cormorant Garamond';
+      margin: 8px 0 14px
+    }
+
+    .story p {
+      font-size: 11px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 14px
+    }
+
+    .story-image {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 5px
+    }
+
+    .story-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px
+    }
+
+    .story-point {
+      font-size: 10px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px
+    }
+
+    .story-point b {
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .story-point span {
+      font-size: 9px;
+      color: var(--muted)
+    }
+
+    .craft {
+      background: var(--cream)
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .craft-card {
+      background: #fff;
+      border: 1px solid #eee5dc;
+      border-radius: 2px;
+      overflow: hidden;
+      text-align: center
+    }
+
+    .craft-card img {
+      height: 165px;
+      width: 100%;
+      object-fit: cover
+    }
+
+    .craft-card h3 {
+      font: 500 17px 'Cormorant Garamond';
+      margin: 12px 5px 4px
+    }
+
+    .craft-card p {
+      font-size: 9px;
+      color: var(--muted);
+      padding: 0 10px 15px;
+      line-height: 1.6
+    }
+
+    .why {
+      background: var(--teal);
+      color: #fff;
+      position: relative;
+      overflow: hidden
+    }
+
+    .why:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(135deg, transparent 0 18px, #ffffff08 19px 20px)
+    }
+
+    .why .section-head,
+    .why-grid {
+      position: relative
+    }
+
+    .why .section-head p {
+      color: #c5d8d1
+    }
+
+    .why .section-head h2 span {
+      color: #e6c17f
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .why-card {
+      border: 1px solid #ffffff30;
+      padding: 28px 24px;
+      border-radius: 2px;
+      background: #ffffff08
+    }
+
+    .why-card:nth-child(2) {
+      background: #c69a5b;
+      border-color: #c69a5b;
+      color: var(--navy)
+    }
+
+    .why-card:nth-child(2) i,
+    .why-card:nth-child(2) p {
+      color: #07182f
+    }
+
+    .why-card i {
+      font-style: normal;
+      color: #e8c27f;
+      font-size: 20px
+    }
+
+    .why-card h3 {
+      font: 500 17px 'Cormorant Garamond';
+      margin: 9px 0
+    }
+
+    .why-card p {
+      font-size: 9px;
+      line-height: 1.7;
+      color: #d5e2dc
+    }
+
+    .reviews {
+      background: var(--cream)
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .review {
+      background: #fff;
+      border: 1px solid #eee4d9;
+      border-radius: 6px;
+      padding: 18px;
+      box-shadow: 0 4px 12px #35211608
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 12px
+    }
+
+    .review p {
+      font: 14px/1.7 'Cormorant Garamond';
+      margin: 12px 0 18px
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .avatar {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      object-fit: cover
+    }
+
+    .reviewer b {
+      font-size: 9px;
+      display: block
+    }
+
+    .reviewer small {
+      font-size: 8px;
+      color: var(--muted)
+    }
+
+    .appointment {
+      background: #fff
+    }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: .75fr 1.5fr;
+      gap: 18px
+    }
+
+    .booking-info {
+      background: #211c1a;
+      color: #fff;
+      padding: 25px;
+      border-radius: 5px
+    }
+
+    .booking-info h3 {
+      font: 500 25px 'Cormorant Garamond';
+      margin-bottom: 10px
+    }
+
+    .booking-info p {
+      font-size: 10px;
+      color: #c7bbb1;
+      line-height: 1.8
+    }
+
+    .contact-line {
+      border-top: 1px solid #ffffff24;
+      padding-top: 13px;
+      margin-top: 15px;
+      font-size: 10px;
+      color: #eadfd4
+    }
+
+    .booking-form {
+      border: 1px solid var(--line);
+      padding: 24px;
+      border-radius: 5px
+    }
+
+    .booking-form h3 {
+      font: 500 22px 'Cormorant Garamond';
+      margin-bottom: 17px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px
+    }
+
+    .field label {
+      font-size: 9px;
+      display: block;
+      margin-bottom: 6px;
+      color: #6e6259
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #e9e0d7;
+      padding: 11px;
+      background: #fffdfa;
+      outline: none;
+      font-size: 10px
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold)
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    .field textarea {
+      height: 65px;
+      resize: vertical
+    }
+
+    .booking-form .btn {
+      width: 100%;
+      margin-top: 15px
+    }
+
+    .red-strip {
+      height: 45px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 2px
+    }
+
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 48px 5.5% 20px
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: center;
+      border-bottom: 1px solid #ffffff20;
+      padding-bottom: 25px;
+      margin-bottom: 25px
+    }
+
+    .footer-brand {
+      font: 600 27px 'Cormorant Garamond';
+      letter-spacing: 1px
+    }
+
+    .footer-brand span {
+      color: #e0b66f
+    }
+
+    .footer-top p {
+      font-size: 10px;
+      color: #b9c6ca
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 25px
+    }
+
+    .footer-grid h4 {
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      color: #e1b873;
+      margin-bottom: 13px
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      display: block;
+      font-size: 14px;
+      line-height: 2.2;
+      color: #c2cdd0
+    }
+
+    .footer-grid a:hover {
+      color: #e4bd7b
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px
+    }
+
+    .socials a {
+      width: 27px;
+      height: 27px;
+      border: 1px solid #ffffff35;
+      border-radius: 50%;
+      display: grid;
+      place-items: center
+    }
+
+    .copyright {
+      border-top: 1px solid #ffffff20;
+      margin-top: 30px;
+      padding-top: 17px;
+      text-align: center;
+      font-size: 8px;
+      color: #aab8bd;
+      letter-spacing: 1px
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 20px;
+      font-size: 11px;
+      z-index: 99;
+      display: none;
+      border-left: 3px solid var(--gold)
+    }
+
+    @media(max-width:900px) {
+      .nav {
+        gap: 13px
+      }
+
+      .nav a {
+        font-size: 9px
+      }
+
+      .hero {
+        padding: 40px 6%;
+        min-height: 440px
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .product-image {
+        height: 205px
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:650px) {
+      .announcement {
+        font-size: 8px
+      }
+
+      .site-header {
+        height: 66px;
+        padding: 0 5%
+      }
+
+      .brand {
+        font-size: 23px
+      }
+
+      .menu-toggle {
+        display: block
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 20px #00000012
+      }
+
+      .nav.open {
+        display: flex
+      }
+
+      .head-actions {
+        gap: 12px
+      }
+
+      .head-actions .book-btn {
+        display: none
+      }
+
+      .hero {
+        padding: 42px 7%;
+        min-height: 480px;
+        background-position: 58% center;
+        background-image: linear-gradient(90deg, rgba(12, 25, 44, .94) 0%, rgba(16, 31, 54, .82) 58%, rgba(16, 31, 54, .32) 100%), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1200&q=85')
+      }
+
+      .hero>div:first-child {
+        width: 78%
+      }
+
+      .hero h1 {
+        font-size: 49px
+      }
+
+      .section {
+        padding: 48px 5%
+      }
+
+      .section-head h2 {
+        font-size: 29px
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px
+      }
+
+      .category-card img {
+        height: 100px
+      }
+
+      .intro,
+      .story {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .intro-images {
+        height: 270px
+      }
+
+      .intro-images .main-img {
+        height: 245px
+      }
+
+      .intro-copy h2,
+      .story h2 {
+        font-size: 30px
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px
+      }
+
+      .product-image {
+        height: 170px
+      }
+
+      .product-info {
+        padding: 9px
+      }
+
+      .product-info h3 {
+        font-size: 14px
+      }
+
+      .product-info p {
+        font-size: 8px
+      }
+
+      .add-cart {
+        padding: 6px
+      }
+
+      .offer {
+        min-height: 230px;
+        padding: 35px 7%
+      }
+
+      .offer-badge {
+        width: 65px;
+        height: 65px;
+        font-size: 12px;
+        flex: none
+      }
+
+      .gallery-grid {
+        grid-template-rows: 115px 115px;
+        gap: 7px
+      }
+
+      .story-image {
+        height: 240px
+      }
+
+      .craft-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px
+      }
+
+      .craft-card img {
+        height: 135px
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr
+      }
+
+      .booking-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .footer-top {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px
+      }
+
+      footer {
+        padding: 38px 5% 18px
+      }
+    }
+
+    @media(max-width:380px) {
+      .product-image {
+        height: 145px
+      }
+
+      .hero h1 {
+        font-size: 42px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+
+  <style id="midnight-sapphire-redesign">
+    :root {
+      --cream: #eef2f8;
+      --paper: #f8faff;
+      --red: #345b91;
+      --red2: #5379ad;
+      --gold: #a9bfdc;
+      --navy: #101b2d;
+      --ink: #172338;
+      --muted: #718096;
+      --line: #dce4ef;
+      --teal: #243e62
+    }
+
+    body {
+      background: #f8faff;
+      color: #172338;
+      font-family: 'Manrope', sans-serif
+    }
+
+    .announcement {
+      background: #243e62;
+      color: #eaf1fb;
+      letter-spacing: 2.2px
+    }
+
+    .site-header {
+      background: #101b2d;
+      color: #fff;
+      height: 82px;
+      box-shadow: 0 8px 25px #0b17271c;
+      padding-inline: 6%
+    }
+
+    .brand {
+      color: #fff;
+      letter-spacing: 2px
+    }
+
+    .brand span {
+      color: #a9bfdc
+    }
+
+    .nav a {
+      color: #d8e2f0
+    }
+
+    .nav a:hover {
+      color: #a9bfdc
+    }
+
+    .icon-btn,
+    .menu-toggle {
+      color: #e8eef8
+    }
+
+    .count {
+      background: #8ca9ce;
+      color: #101b2d
+    }
+
+    .book-btn,
+    .btn {
+      background: #345b91;
+      color: #fff;
+      border-radius: 2px;
+      letter-spacing: 1.5px
+    }
+
+    .book-btn:hover,
+    .btn:hover {
+      background: #a9bfdc;
+      color: #101b2d
+    }
+
+    .hero {
+      min-height: 590px;
+      padding: 70px 8%;
+      background: linear-gradient(90deg, rgba(12, 25, 44, .96) 0%, rgba(16, 31, 54, .88) 38%, rgba(16, 31, 54, .35) 67%, rgba(16, 31, 54, .04) 100%), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1800&q=90') 68% 52%/cover no-repeat;
+      position: relative
+    }
+
+    .hero:after {
+      content: 'JEWELLERY  /  INDIAN JEWELLERY';
+      position: absolute;
+      right: 5.5%;
+      bottom: 24px;
+      color: #e4edf8;
+      font-size: 8px;
+      letter-spacing: 3px;
+      writing-mode: vertical-rl;
+      opacity: .8
+    }
+
+    .hero>div:first-child {
+      width: min(47%, 550px)
+    }
+
+    .hero .eyebrow {
+      color: #b9cce5
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -1.5px
+    }
+
+    .hero h1 span {
+      color: #b9cce5
+    }
+
+    .hero p {
+      color: #d0dbea;
+      font-size: 13px;
+      max-width: 410px
+    }
+
+    .outline-btn {
+      border: 1px solid #b9cce5;
+      color: #fff;
+      padding: 12px 20px
+    }
+
+    .hero .stat strong {
+      color: #fff
+    }
+
+    .hero .stat small {
+      color: #b8c8dc
+    }
+
+    .section {
+      padding: 82px 6%
+    }
+
+    .section-head {
+      margin-bottom: 38px
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 3.5vw, 42px);
+      color: #172338
+    }
+
+    .section-head h2 span {
+      color: #5379ad
+    }
+
+    .section-head .eyebrow {
+      color: #5379ad;
+      letter-spacing: 3px
+    }
+
+    .section-head p {
+      font-size: 11px;
+      color: #718096
+    }
+
+    .categories-section,
+    .gallery,
+    .reviews {
+      background: #eef2f8
+    }
+
+    .category-grid {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px
+    }
+
+    .category-card {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #cbd7e6;
+      border-radius: 0;
+      padding: 0 0 15px;
+      box-shadow: none
+    }
+
+    .category-card img {
+      height: 150px;
+      border-radius: 0;
+      filter: saturate(.82)
+    }
+
+    .category-card h3 {
+      font-size: 17px;
+      color: #172338
+    }
+
+    .category-card small {
+      color: #718096
+    }
+
+    .category-card:hover {
+      border-color: #5379ad;
+      box-shadow: none;
+      transform: translateY(-5px)
+    }
+
+    .intro {
+      gap: 7%;
+      grid-template-columns: 1.1fr .9fr
+    }
+
+    .intro-images {
+      height: 390px
+    }
+
+    .intro-images .main-img {
+      width: 84%;
+      height: 350px;
+      border-radius: 0
+    }
+
+    .intro-images .small-img {
+      border: 7px solid #f8faff;
+      border-radius: 0;
+      height: 150px
+    }
+
+    .experience {
+      background: #243e62;
+      color: #fff;
+      border-radius: 0;
+      padding: 15px 18px
+    }
+
+    .intro-copy h2 {
+      font-size: clamp(32px, 4vw, 45px);
+      color: #172338
+    }
+
+    .intro-copy h2 span {
+      color: #5379ad
+    }
+
+    .intro-copy p {
+      font-size: 12px
+    }
+
+    .feature i {
+      background: #e3ebf6;
+      color: #345b91;
+      border-radius: 0
+    }
+
+    .collection {
+      background: #f8faff
+    }
+
+    .filters {
+      gap: 0;
+      border-bottom: 1px solid #dce4ef;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto 30px
+    }
+
+    .filter {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 12px 20px;
+      color: #52647c;
+      text-transform: uppercase;
+      letter-spacing: 1px
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: transparent;
+      color: #345b91;
+      border-bottom-color: #345b91
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px
+    }
+
+    .product-card {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: none
+    }
+
+    .product-image {
+      height: 300px;
+      background: #e9eef6;
+      border-radius: 0
+    }
+
+    .product-image img {
+      mix-blend-mode: multiply
+    }
+
+    .product-label {
+      background: #243e62;
+      letter-spacing: 1.5px
+    }
+
+    .wish {
+      border-radius: 0;
+      background: #f8faff;
+      color: #345b91
+    }
+
+    .wish.active {
+      color: #345b91
+    }
+
+    .product-info {
+      padding: 15px 2px
+    }
+
+    .product-info h3 {
+      font-size: 20px
+    }
+
+    .product-info p {
+      font-size: 10px
+    }
+
+    .price {
+      color: #345b91
+    }
+
+    .add-cart {
+      border: 1px solid #9db1cc;
+      color: #345b91;
+      background: transparent;
+      border-radius: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px
+    }
+
+    .add-cart:hover {
+      background: #345b91;
+      color: #fff
+    }
+
+    .offer {
+      background: linear-gradient(90deg, rgba(13, 27, 48, .96), rgba(25, 48, 78, .72)), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600&q=85') center/cover;
+      min-height: 300px;
+      padding: 55px 8%;
+      border-block: 1px solid #607b9e
+    }
+
+    .offer h2 {
+      font-size: clamp(34px, 4.5vw, 54px)
+    }
+
+    .offer h2 span {
+      color: #b9cce5
+    }
+
+    .offer .eyebrow {
+      color: #b9cce5
+    }
+
+    .offer p {
+      color: #d6e0ed
+    }
+
+    .offer .btn {
+      background: #b9cce5;
+      color: #101b2d
+    }
+
+    .offer-badge {
+      background: #345b91;
+      border: 1px solid #d5e1f0;
+      border-radius: 0;
+      transform: rotate(0);
+      width: 100px;
+      height: 100px;
+      font-family: 'Manrope';
+      font-size: 12px;
+      letter-spacing: 1px
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1.2fr .8fr 1fr;
+      grid-template-rows: 190px 190px;
+      gap: 8px
+    }
+
+    .gallery-grid img {
+      border-radius: 0;
+      filter: saturate(.82)
+    }
+
+    .story {
+      grid-template-columns: .95fr 1.05fr;
+      gap: 7%
+    }
+
+    .story h2 {
+      font-size: clamp(32px, 4vw, 44px)
+    }
+
+    .story-image {
+      height: 390px;
+      border-radius: 0
+    }
+
+    .story-point {
+      border-color: #dce4ef
+    }
+
+    .craft {
+      background: #f8faff
+    }
+
+    .craft-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid #dce4ef;
+      border-bottom: 1px solid #dce4ef
+    }
+
+    .craft-card {
+      border: 0;
+      border-right: 1px solid #dce4ef;
+      border-radius: 0;
+      background: transparent
+    }
+
+    .craft-card:last-child {
+      border-right: 0
+    }
+
+    .craft-card img {
+      height: 190px;
+      filter: saturate(.8)
+    }
+
+    .craft-card h3 {
+      font-size: 19px
+    }
+
+    .why {
+      background: #172b47
+    }
+
+    .why:before {
+      background: repeating-linear-gradient(135deg, transparent 0 24px, #ffffff06 25px 26px)
+    }
+
+    .why .section-head h2 {
+      color: #fff
+    }
+
+    .why .section-head h2 span {
+      color: #b9cce5
+    }
+
+    .why .section-head p {
+      color: #c4d1e1
+    }
+
+    .why .section-head .eyebrow {
+      color: #b9cce5
+    }
+
+    .why-grid {
+      gap: 0;
+      border-top: 1px solid #ffffff30;
+      border-bottom: 1px solid #ffffff30
+    }
+
+    .why-card {
+      border: 0;
+      border-right: 1px solid #ffffff30;
+      border-radius: 0;
+      background: transparent;
+      padding: 25px
+    }
+
+    .why-card:last-child {
+      border-right: 0
+    }
+
+    .why-card:nth-child(2) {
+      background: #2e4e78;
+      border: 0
+    }
+
+    .why-card i {
+      color: #c5d6ec
+    }
+
+    .why-card p {
+      color: #d1dceb
+    }
+
+    .reviews {
+      background: #eef2f8
+    }
+
+    .review-grid {
+      gap: 18px
+    }
+
+    .review {
+      border: 1px solid #dce4ef;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 23px;
+      background: #f8faff
+    }
+
+    .stars {
+      color: #7895ba
+    }
+
+    .review p {
+      font-size: 16px
+    }
+
+    .appointment {
+      background: #f8faff
+    }
+
+    .booking-wrap {
+      border: 1px solid #dce4ef;
+      border-radius: 0;
+      box-shadow: none
+    }
+
+    .booking-info {
+      background: #172b47;
+      color: #fff;
+      border-radius: 0
+    }
+
+    .booking-info p,
+    .contact-line {
+      color: #d3deec;
+      font-size: 12px;
+    }
+
+    .booking-form {
+      background: #fff
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      border: 1px solid #dce4ef;
+      border-radius: 0;
+      background: #f8faff
+    }
+
+    .booking-form .btn {
+      width: 100%
+    }
+
+    .red-strip {
+      background: #345b91;
+      color: #fff;
+      letter-spacing: 3px;
+      padding: 13px
+    }
+
+    .site-header+main {}
+
+    footer {
+      background: #101b2d;
+      color: #e9eff8
+    }
+
+    footer .footer-brand {
+      color: #fff
+    }
+
+    footer .footer-brand span {
+      color: #b9cce5
+    }
+
+    footer p,
+    footer a {
+      color: #b9c7d9
+    }
+
+    footer h4 {
+      color: #e9eff8;
+      letter-spacing: 1.5px
+    }
+
+    footer .socials a {
+      border: 1px solid #647c9d;
+      color: #dce7f5
+    }
+
+    footer .copyright {
+      border-top: 1px solid #34465f;
+      color: #9eafc5
+    }
+
+    .toast {
+      background: #172b47
+    }
+
+    @media(max-width:900px) {
+      .nav {
+        gap: 14px
+      }
+
+      .nav a {
+        font-size: 9px
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .category-card img {
+        height: 170px
+      }
+
+      .hero {
+        min-height: 540px
+      }
+
+      .product-image {
+        height: 250px
+      }
+    }
+
+    @media(max-width:650px) {
+      .site-header {
+        height: 70px;
+        padding: 0 5%
+      }
+
+      .menu-toggle {
+        display: block
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #101b2d;
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px
+      }
+
+      .nav.open {
+        display: flex
+      }
+
+      .head-actions {
+        gap: 12px
+      }
+
+      .book-btn {
+        display: none
+      }
+
+      .hero {
+        min-height: 600px;
+        padding: 55px 7%;
+        background-position: 62% center
+      }
+
+      .hero:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(12, 25, 44, .88), rgba(12, 25, 44, .36))
+      }
+
+      .hero>div:first-child {
+        width: 100%
+      }
+
+      .hero h1 {
+        font-size: 49px
+      }
+
+      .hero p {
+        max-width: 330px
+      }
+
+      .hero-stats {
+        gap: 20px
+      }
+
+      .section {
+        padding: 58px 5%
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 12px
+      }
+
+      .category-card img {
+        height: 150px
+      }
+
+      .intro,
+      .story {
+        grid-template-columns: 1fr;
+        gap: 30px
+      }
+
+      .intro-images {
+        height: 300px
+      }
+
+      .intro-images .main-img {
+        height: 270px
+      }
+
+      .intro-images .small-img {
+        height: 120px
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px
+      }
+
+      .product-image {
+        height: 190px
+      }
+
+      .product-info h3 {
+        font-size: 16px
+      }
+
+      .product-info p {
+        font-size: 8px
+      }
+
+      .add-cart {
+        padding: 7px 8px;
+        font-size: 8px
+      }
+
+      .offer {
+        min-height: 290px;
+        padding: 40px 7%
+      }
+
+      .offer-badge {
+        width: 76px;
+        height: 76px;
+        font-size: 9px
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 130px 130px 130px
+      }
+
+      .gallery-grid img:first-child {
+        grid-row: span 2
+      }
+
+      .gallery-grid img:last-child {
+        grid-column: span 1
+      }
+
+      .craft-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .craft-card {
+        border-bottom: 1px solid #dce4ef
+      }
+
+      .craft-card:nth-child(2) {
+        border-right: 0
+      }
+
+      .craft-card img {
+        height: 145px
+      }
+
+      .why-grid,
+      .review-grid {
+        grid-template-columns: 1fr
+      }
+
+      .why-card {
+        border-right: 0;
+        border-bottom: 1px solid #ffffff30
+      }
+
+      .why-card:last-child {
+        border-bottom: 0
+      }
+
+      .booking-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .booking-info {
+        padding: 25px
+      }
+
+      .booking-form {
+        padding: 22px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid .full {
+        grid-column: auto
+      }
+
+      .story-image {
+        height: 270px
+      }
+    }
+  </style>
+
+  <style id="warm-palette-from-reference">
+    :root {
+      --cream: #f7f4eb;
+      --paper: #fffdf7;
+      --red: #de7316;
+      --red2: #c09a5c;
+      --gold: #ad8948;
+      --navy: #593a27;
+      --navy2: #724e35;
+      --ink: #3f3027;
+      --muted: #7a6d60;
+      --line: #ddd4c5;
+      --teal: #593a27
+    }
+
+    body {
+      background: #fffdf7;
+      color: #3f3027
+    }
+
+    .announcement {
+      background: #593a27;
+      color: #fffdf7
+    }
+
+    .site-header,
+    footer,
+    .booking-info,
+    .why,
+    .toast {
+      background: #593a27
+    }
+
+    .brand,
+    .brand span,
+    footer .footer-brand,
+    footer .footer-brand span {
+      color: #fffdf7
+    }
+
+    .brand span,
+    footer .footer-brand span {
+      color: #c7a36a
+    }
+
+    .nav a {
+      color: #eee8dc
+    }
+
+    .nav a:hover,
+    .category-card:hover,
+    .add-cart:hover {
+      color: #fffdf7
+    }
+
+    .count,
+    .book-btn,
+    .btn,
+    .add-cart:hover,
+    .red-strip,
+    .product-label {
+      background: #ad8948;
+      color: #fffdf7
+    }
+
+    .book-btn:hover,
+    .btn:hover,
+    .offer .btn {
+      background: #593a27;
+      color: #fffdf7
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(64, 45, 34, .97) 0%, rgba(89, 58, 39, .86) 42%, rgba(89, 58, 39, .25) 75%, rgba(89, 58, 39, .08) 100%),
+        url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1800&q=90') 68% 52%/cover no-repeat
+    }
+
+    .hero h1 span,
+    .hero .eyebrow,
+    .hero p,
+    .hero .stat small,
+    .outline-btn {
+      color: #e5d2ad
+    }
+
+    .outline-btn {
+      border-color: #c7a36a
+    }
+
+    .section-head h2,
+    .intro-copy h2,
+    .story h2,
+    .category-card h3,
+    .product-info h3,
+    .craft-card h3 {
+      color: #3f3027
+    }
+
+    .section-head h2 span,
+    .intro-copy h2 span,
+    .story h2 span,
+    .section-head .eyebrow,
+    .intro-copy .eyebrow,
+    .story .eyebrow,
+    .price,
+    .filter.active,
+    .stars {
+      color: #ad8948
+    }
+
+    .section-head p,
+    .intro-copy p,
+    .story p,
+    .category-card small,
+    .product-info p,
+    .craft-card p,
+    .muted {
+      color: #7a6d60
+    }
+
+    .categories-section,
+    .gallery,
+    .reviews,
+    .craft,
+    .booking-form,
+    .collection {
+      background: #f7f4eb
+    }
+
+    .category-card,
+    .product-card,
+    .craft-card,
+    .review,
+    .booking-wrap {
+      border-color: #ddd4c5
+    }
+
+    .category-card:hover,
+    .product-card:hover,
+    .review {
+      border-color: #ad8948
+    }
+
+    .filter {
+      color: #6f624f
+    }
+
+    .filter.active,
+    .filter:hover {
+      color: #ad8948;
+      border-bottom-color: #ad8948
+    }
+
+    .feature i,
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      background: #f9f6ee;
+      color: #593a27
+    }
+
+    .feature i,
+    .add-cart,
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea,
+    .booking-wrap {
+      border-color: #d3c7b4
+    }
+
+    .offer {
+      background:
+        linear-gradient(90deg, rgba(64, 45, 34, .96), rgba(89, 58, 39, .72)),
+        url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600&q=85') center/cover
+    }
+
+    .offer h2 span,
+    .offer .eyebrow,
+    .offer-badge,
+    .why .section-head h2 span,
+    .why .section-head .eyebrow {
+      color: #d8bc82
+    }
+
+    .offer-badge,
+    .why-card:nth-child(2) {
+      background: #ad8948;
+      color: #fffdf7
+    }
+
+    .why .section-head h2 {
+      color: #fffdf7
+    }
+
+    .gallery .section-head h2 {
+      color: #3f3027
+    }
+
+    .gallery .section-head p,
+    .why .section-head p,
+    .why-card p {
+      color: #e8dfd1
+    }
+
+    .why-card:nth-child(2) i,
+    .why-card:nth-child(2) p {
+      color: #fffdf7
+    }
+
+    footer p,
+    footer a,
+    footer h4,
+    footer .copyright,
+    .booking-info p,
+    .contact-line {
+      color: #e8dfd1
+    }
+
+    footer .socials a {
+      border-color: #c7a36a;
+      color: #fffdf7
+    }
+
+    .toast {
+      border-left-color: #c7a36a
+    }
+
+    @media(max-width:650px) {
+      .nav {
+        background: #593a27
+      }
+
+      .hero {
+        background:
+          linear-gradient(90deg, rgba(64, 45, 34, .94), rgba(89, 58, 39, .72)),
+          url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1200&q=85') 62% center/cover
+      }
+    }
+  </style>
+
+  <style id="timeless-beauty-layout">
+    .intro {
+      grid-template-columns: 1.12fr .88fr;
+      gap: 36px
+    }
+
+    .intro-images {
+      height: auto;
+      aspect-ratio: 1.38 / 1;
+      isolation: isolate
+    }
+
+    .intro-images .intro-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 8px solid #fffdf7
+    }
+
+    .intro-images .small-img,
+    .intro-images .experience {
+      display: none
+    }
+
+    .intro-copy p {
+      font-size: 13px;
+      line-height: 1.85;
+      text-align: justify
+    }
+
+    @media(max-width:900px) {
+      .intro {
+        gap: 36px
+      }
+
+      .intro-images {
+        height: auto
+      }
+    }
+
+    @media(max-width:650px) {
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .intro-images {
+        height: auto
+      }
+
+      .intro-copy p {
+        font-size: 13px
+      }
+    }
+  </style>
+
+  <style id="editorial-collection-refresh">
+    .product-grid {
+      gap: 24px
+    }
+
+    .product-card {
+      background: #fffdf7;
+      border: 1px solid #e3d9c8;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(63, 48, 39, .07);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease
+    }
+
+    .product-card:hover {
+      border-color: #c7a36a;
+      box-shadow: 0 16px 34px rgba(63, 48, 39, .13);
+      transform: translateY(-6px)
+    }
+
+    .product-image {
+      height: auto;
+      aspect-ratio: 1.08 / 1
+    }
+
+    .product-image img {
+      transition: transform .55s ease
+    }
+
+    .product-info {
+      padding: 16px 17px 17px
+    }
+
+    .product-info h3 {
+      font-size: 17px;
+      line-height: 1.35
+    }
+
+    .product-info p {
+      font-size: 10px
+    }
+
+    .product-bottom {
+      padding-top: 11px;
+      border-top: 1px solid #eee6d9
+    }
+
+    .product-label {
+      border-radius: 2px;
+      letter-spacing: 1.2px
+    }
+
+    .add-cart {
+      border-radius: 3px;
+      transition: background .2s ease, color .2s ease
+    }
+
+    .offer {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 330px;
+      margin: 0 6% 34px;
+      padding: 58px 7%;
+      border: 1px solid rgba(216, 188, 130, .35);
+      border-radius: 18px
+    }
+
+    .offer:after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 360px;
+      height: 360px;
+      right: 12%;
+      top: 50%;
+      border: 1px solid rgba(216, 188, 130, .32);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      pointer-events: none
+    }
+
+    .offer>div:first-child,
+    .offer-badge {
+      position: relative;
+      z-index: 1
+    }
+
+    .offer-badge {
+      width: 100px;
+      height: 100px;
+      background: #ad8948;
+      border: 1px solid #e5d2ad;
+      box-shadow: 0 0 0 7px rgba(216, 188, 130, .12)
+    }
+
+    .gallery-grid {
+      grid-template-rows: repeat(2, minmax(190px, 1fr));
+      gap: 14px
+    }
+
+    .gallery-grid img {
+      border-radius: 12px;
+      transition: transform .4s ease, filter .4s ease
+    }
+
+    .gallery-grid img:hover {
+      filter: saturate(1.08);
+      transform: scale(1.015)
+    }
+
+    .story {
+      gap: 42px
+    }
+
+    .story>div:first-child {
+      padding: clamp(24px, 4vw, 46px);
+      border-left: 3px solid #c7a36a;
+      background: #f7f4eb
+    }
+
+    .story-image {
+      height: 100%;
+      min-height: 380px;
+      border-radius: 14px
+    }
+
+    .story-point {
+      padding-top: 12px
+    }
+
+    .craft-grid {
+      gap: 16px
+    }
+
+    .craft-card {
+      overflow: hidden;
+      padding: 0 0 17px;
+      border: 1px solid #e3d9c8;
+      border-radius: 13px;
+      background: #fffdf7;
+      text-align: left;
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .craft-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 26px rgba(63, 48, 39, .1)
+    }
+
+    .craft-card img {
+      height: 205px;
+      margin-bottom: 15px
+    }
+
+    .craft-card h3,
+    .craft-card p {
+      margin-right: 16px;
+      margin-left: 16px
+    }
+
+    .why-grid {
+      gap: 16px;
+      border: 0
+    }
+
+    .why-card,
+    .why-card:nth-child(2) {
+      border: 1px solid rgba(216, 188, 130, .42);
+      border-radius: 13px;
+      background: rgba(255, 253, 247, .06);
+      transition: transform .25s ease, background .25s ease
+    }
+
+    .why-card:hover {
+      background: rgba(255, 253, 247, .12);
+      transform: translateY(-4px)
+    }
+
+    .why-card:nth-child(2) {
+      background: #ad8948
+    }
+
+    .review-grid {
+      gap: 18px
+    }
+
+    .review {
+      padding: 24px;
+      border: 1px solid #e3d9c8;
+      border-top: 3px solid #ad8948;
+      border-radius: 12px;
+      background: #fffdf7;
+      box-shadow: 0 8px 24px rgba(63, 48, 39, .05);
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .review:hover {
+      box-shadow: 0 14px 28px rgba(63, 48, 39, .1);
+      transform: translateY(-4px)
+    }
+
+    .booking-wrap {
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(63, 48, 39, .08)
+    }
+
+    @media(max-width:900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .offer {
+        margin-right: 5%;
+        margin-left: 5%
+      }
+
+      .story-image {
+        min-height: 320px
+      }
+    }
+
+    @media(max-width:650px) {
+      .product-grid {
+        gap: 14px 10px
+      }
+
+      .product-image {
+        aspect-ratio: .95 / 1
+      }
+
+      .product-info {
+        padding: 12px
+      }
+
+      .product-info h3 {
+        font-size: 15px
+      }
+
+      .offer {
+        min-height: 270px;
+        margin: 0 5% 26px;
+        padding: 34px 7%;
+        border-radius: 14px
+      }
+
+      .offer:after {
+        right: -120px
+      }
+
+      .offer-badge {
+        width: 72px;
+        height: 72px;
+        font-size: 11px
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 125px);
+        gap: 9px
+      }
+
+      .gallery-grid img:first-child {
+        grid-row: span 2
+      }
+
+      .gallery-grid img:last-child {
+        grid-column: span 2
+      }
+
+      .story>div:first-child {
+        padding: 22px
+      }
+
+      .story-image {
+        min-height: 0;
+        height: 260px
+      }
+
+      .craft-grid {
+        gap: 10px
+      }
+
+      .craft-card img {
+        height: 135px
+      }
+
+      .review {
+        padding: 20px
+      }
+    }
+  </style>
+
+  <style id="requested-hero-banner">
+    #home.hero {
+      background:
+        linear-gradient(90deg, rgba(64, 45, 34, .97) 0%, rgba(89, 58, 39, .86) 42%, rgba(89, 58, 39, .25) 75%, rgba(89, 58, 39, .08) 100%),
+        url('hero-jewellery-banner.png') 68% 52%/cover no-repeat
+    }
+
+    @media(max-width:650px) {
+      #home.hero {
+        background:
+          linear-gradient(90deg, rgba(64, 45, 34, .94), rgba(89, 58, 39, .72)),
+          url('hero-jewellery-banner.png') 62% center/cover no-repeat
+      }
+    }
+  </style>
+
+  <style id="rose-gold-jewellery-theme">
+    :root {
+      --cream: #faf4ef;
+      --paper: #fffaf6;
+      --red: #a44f59;
+      --red2: #c58170;
+      --gold: #b58a55;
+      --navy: #482431;
+      --navy2: #653543;
+      --ink: #39262c;
+      --muted: #79676d;
+      --line: #ead9d6;
+      --teal: #482431
+    }
+
+    body {
+      background: #fffaf6;
+      color: #39262c
+    }
+
+    .site-header,
+    footer,
+    .booking-info,
+    .why,
+    .toast {
+      background: #482431;
+      color: #fffaf6
+    }
+
+    .site-header {
+      border-bottom-color: #704451
+    }
+
+    .brand,
+    .brand span,
+    .site-header .brand,
+    footer .footer-brand {
+      color: #fffaf6
+    }
+
+    .brand span,
+    .site-header .brand span,
+    footer .footer-brand span,
+    footer .footer-grid h4 {
+      color: #e4c18c
+    }
+
+    .site-header .nav a,
+    footer .footer-top p,
+    footer .footer-grid p,
+    footer .footer-grid a,
+    footer .copyright {
+      color: #f0e5df;
+      font-size: 13px;
+    }
+
+    .site-header .nav a:hover,
+    footer .footer-grid a:hover {
+      color: #e4c18c
+    }
+
+    .site-header .icon-btn,
+    .site-header .menu-toggle {
+      color: #fffaf6
+    }
+
+    .site-header .count,
+    .site-header .book-btn {
+      background: #e4c18c;
+      color: #482431;
+      border-radius: 20px;
+    }
+
+    .site-header .book-btn:hover {
+      background: #f0d7b2;
+      color: #482431
+    }
+
+    #home.hero {
+      background:
+        linear-gradient(90deg, rgba(55, 22, 36, .92) 0%, rgba(72, 36, 49, .78) 42%, rgba(72, 36, 49, .2) 75%, rgba(72, 36, 49, .06) 100%),
+        url('hero-jewellery-banner.png') 68% 52%/cover no-repeat
+    }
+
+    #home.hero h1,
+    #home.hero p,
+    #home.hero .stat small,
+    #home.hero .outline-btn {
+      color: #fffaf6
+    }
+
+    #home.hero h1 span,
+    #home.hero .eyebrow,
+    #home.hero .stat strong {
+      color: #e4c18c
+    }
+
+    #home.hero .outline-btn {
+      border-color: #e4c18c;
+      border-radius: 20px;
+    }
+    #home.hero .outline-btn:hover {
+      background: #ff990023;
+      
+    }
+
+    .section-head h2,
+    .intro-copy h2,
+    .story h2,
+    .category-card h3,
+    .product-info h3,
+    .craft-card h3,
+    .booking-form h3 {
+      color: #482431
+    }
+
+    .section-head h2 span,
+    .intro-copy h2 span,
+    .story h2 span,
+    .section-head .eyebrow,
+    .intro-copy .eyebrow,
+    .story .eyebrow,
+    .price,
+    .stars {
+      color: #a44f59
+    }
+
+    .section-head p,
+    .intro-copy p,
+    .story p,
+    .category-card small,
+    .product-info p,
+    .craft-card p,
+    .muted {
+      color: #79676d
+    }
+
+    .categories-section,
+    .collection,
+    .gallery,
+    .reviews,
+    .craft,
+    .booking-form {
+      background: #faf4ef
+    }
+
+    .category-card,
+    .product-card,
+    .craft-card,
+    .review,
+    .booking-wrap {
+      border-color: #ead9d6;
+      background-color: #fffaf6
+    }
+
+    .category-card:hover,
+    .product-card:hover,
+    .review:hover {
+      border-color: #b58a55
+    }
+
+    .filter {
+      border-color: #e4d1cb;
+      background: #fffaf6;
+      color: #6e5961
+    }
+
+    .filter.active,
+    .filter:hover {
+      border-color: #a44f59;
+      background: #a44f59;
+      color: #fffaf6
+    }
+
+    .feature i {
+      background: #f1e4df;
+      color: #482431
+    }
+
+    .btn,
+    .book-btn,
+    .count,
+    .red-strip,
+    .product-label,
+    .add-cart:hover {
+      background: #a44f59;
+      color: #fffaf6
+    }
+
+    .btn:hover,
+    .book-btn:hover {
+      background: #773747;
+      color: #fffaf6
+    }
+
+    .add-cart {
+      border-color: #d9bdb3;
+      color: #8d3f50;
+      background: #fffaf6
+    }
+
+    .offer {
+      background:
+        linear-gradient(90deg, rgba(55, 22, 36, .96), rgba(72, 36, 49, .76)),
+        url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600&q=85') center/cover
+    }
+
+    .offer h2,
+    .offer p,
+    .offer .eyebrow {
+      color: #fffaf6
+    }
+
+    .offer h2 span,
+    .offer-badge {
+      color: #f0d7b2
+    }
+
+    .offer .btn,
+    .offer-badge {
+      background: #b58a55
+    }
+
+    .offer .btn {
+      color: #3e2530
+    }
+
+    .gallery .section-head h2 {
+      color: #482431
+    }
+
+    .gallery .section-head p {
+      color: #79676d
+    }
+
+    .why {
+      background: #482431
+    }
+
+    .why .section-head h2,
+    .why .section-head p,
+    .why-card p {
+      color: #f0e5df
+    }
+
+    .why .section-head h2 span,
+    .why .section-head .eyebrow,
+    .why-card i {
+      color: #e4c18c
+    }
+
+    .why-grid {
+      border-color: #704451
+    }
+
+    .why-card,
+    .why-card:nth-child(2) {
+      border-color: #704451;
+      background: rgba(255, 250, 246, .06)
+    }
+
+    .why-card:nth-child(2) {
+      background: #b58a55
+    }
+
+    .why-card:nth-child(2) h3,
+    .why-card:nth-child(2) i,
+    .why-card:nth-child(2) p {
+      color: #3e2530
+    }
+
+    .reviews .review {
+      border-top-color: #b58a55;
+      background: #fffaf6
+    }
+
+    .booking-info {
+      background: #482431;
+      color: #fffaf6
+    }
+
+    .booking-info p,
+    .contact-line {
+      color: #f0e5df
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      border-color: #e4d1cb;
+      background: #fffaf6;
+      color: #39262c
+    }
+
+    footer .socials a {
+      border-color: #b58a55;
+      color: #fffaf6
+    }
+
+    footer .socials a:hover {
+      border-color: #e4c18c;
+      background: #e4c18c;
+      color: #482431
+    }
+
+    footer .copyright {
+      border-color: #704451
+    }
+
+    @media(max-width:650px) {
+      .site-header .nav {
+        background: #482431
+      }
+
+      #home.hero:before {
+        background: linear-gradient(90deg, rgba(55, 22, 36, .35), rgba(72, 36, 49, .12))
+      }
+
+      #home.hero {
+        background:
+          linear-gradient(90deg, rgba(55, 22, 36, .92), rgba(72, 36, 49, .78)),
+          url('hero-jewellery-banner.png') 62% center/cover no-repeat
+      }
+    }
+  </style>
+
+  <style id="moments-and-story-layout">
+    .moments-section {
+      display: block;
+      background: #f5ebe7
+    }
+
+    .moments-intro {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center
+    }
+
+    .moments-intro h2 {
+      margin: 12px 0;
+      color: #482431;
+      font: 500 clamp(30px, 3.8vw, 44px)/1.12 'Cormorant Garamond', serif
+    }
+
+    .moments-intro h2 span {
+      color: #a44f59
+    }
+
+    .moments-intro p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #79676d;
+      font-size: 13px;
+      line-height: 1.8
+    }
+
+    .moments-intro .btn {
+      margin-top: 20px
+    }
+
+    .moments-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      color: #79676d;
+      font-size: 10px
+    }
+
+    .moments-note span {
+      display: inline-block;
+      color: #a44f59;
+      font-size: 8px;
+      letter-spacing: 2px
+    }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: clamp(330px, 34vw, 430px);
+      gap: 18px
+    }
+
+    .moment-tile {
+      position: relative;
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #482431;
+      color: #fffaf6
+    }
+
+    .moment-tile-featured {
+      grid-row: auto
+    }
+
+    .moment-tile:before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(42, 18, 30, .04) 18%, rgba(42, 18, 30, .82) 100%)
+    }
+
+    .moment-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s ease
+    }
+
+    .moment-tile:hover img,
+    .moment-tile:focus-visible img {
+      transform: scale(1.05)
+    }
+
+    .moment-index,
+    .moment-caption {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      right: 18px
+    }
+
+    .moment-index {
+      top: 16px;
+      width: fit-content;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 250, 246, .55);
+      background: rgba(72, 36, 49, .55);
+      color: #fffaf6;
+      font-size: 8px;
+      letter-spacing: 1.5px
+    }
+
+    .moment-caption {
+      bottom: 18px;
+      display: grid;
+      gap: 5px;
+      color: #fffaf6
+    }
+
+    .moment-caption small {
+      color: #f0d7b2;
+      font-size: 8px;
+      letter-spacing: 1.5px
+    }
+
+    .moment-caption strong {
+      font: 500 clamp(15px, 1.8vw, 22px)/1.25 'Cormorant Garamond', serif
+    }
+
+    .story {
+      align-items: stretch
+    }
+
+    .story>div:first-child {
+      min-width: 0
+    }
+
+    .story-image-wrap {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      align-self: stretch;
+      border-radius: 14px
+    }
+
+    .story-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: inherit
+    }
+
+    @media(max-width:850px) {
+      .moments-intro {
+        max-width: 650px
+      }
+
+      .moments-grid {
+        grid-template-rows: clamp(300px, 38vw, 380px);
+        gap: 12px
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+        gap: 26px
+      }
+
+      .story-image-wrap {
+        min-height: 320px
+      }
+    }
+
+    @media(max-width:650px) {
+      .moments-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 270px);
+        gap: 12px
+      }
+
+      .moment-tile-featured {
+        grid-row: auto
+      }
+
+      .moments-intro {
+        margin-bottom: 26px
+      }
+
+      .moments-intro h2 {
+        font-size: clamp(30px, 8vw, 40px)
+      }
+
+      .moments-note {
+        flex-wrap: wrap;
+        gap: 7px
+      }
+
+      .moment-index,
+      .moment-caption {
+        left: 11px;
+        right: 11px
+      }
+
+      .moment-caption {
+        bottom: 12px
+      }
+
+      .moment-index {
+        top: 11px;
+        padding: 6px 7px;
+        font-size: 7px
+      }
+
+      .moment-caption small {
+        font-size: 7px
+      }
+
+      .moment-caption strong {
+        font-size: 15px
+      }
+
+      .story-image-wrap {
+        min-height: 260px
+      }
+    }
+  </style>
+
+  <style id="product-card-polish">
+    .collection .product-grid {
+      max-width: 1160px;
+      margin-right: auto;
+      margin-left: auto;
+      gap: 20px
+    }
+
+    .collection .product-image {
+      height: auto;
+      aspect-ratio: 1.22 / 1
+    }
+
+    .collection .product-image img {
+      mix-blend-mode: normal;
+      filter: none;
+      opacity: 1
+    }
+
+    .collection .product-info {
+      padding: 13px 15px 14px
+    }
+
+    .collection .product-info h3 {
+      font-size: 16px
+    }
+
+    .collection .add-cart {
+      min-width: 78px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: #a44f59;
+      color: #fffaf6;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      box-shadow: 0 4px 10px rgba(72, 36, 49, .16);
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .2s ease
+    }
+
+    .collection .add-cart:hover {
+      background: #482431;
+      color: #fffaf6;
+      transform: translateY(-1px)
+    }
+
+    .collection .add-cart:focus-visible {
+      outline: 2px solid #b58a55;
+      outline-offset: 3px
+    }
+
+    .site-header .icon-btn svg {
+      display: block;
+      width: 20px;
+      height: 20px
+    }
+
+    .cart-backdrop {
+      position: fixed;
+      z-index: 80;
+      inset: 0;
+      background: rgba(31, 12, 21, .58);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease
+    }
+
+    .cart-backdrop.is-open {
+      opacity: 1;
+      visibility: visible
+    }
+
+    .cart-drawer {
+      position: fixed;
+      z-index: 81;
+      top: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      width: min(440px, 100vw);
+      height: 100vh;
+      height: 100dvh;
+      padding: 26px;
+      background: #fffaf6;
+      box-shadow: -14px 0 42px rgba(31, 12, 21, .18);
+      transform: translateX(102%);
+      visibility: hidden;
+      transition: transform .3s ease, visibility .3s ease
+    }
+
+    .cart-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible
+    }
+
+    .cart-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ead9d6
+    }
+
+    .cart-eyebrow {
+      color: #a44f59;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.8px
+    }
+
+    .cart-drawer-header h2 {
+      margin-top: 5px;
+      color: #482431;
+      font: 500 30px/1.1 'Cormorant Garamond', serif
+    }
+
+    .cart-close {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid #ead9d6;
+      border-radius: 50%;
+      background: #fffaf6;
+      color: #482431;
+      font-size: 24px
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0
+    }
+
+    .cart-empty {
+      padding: 36px 8px;
+      color: #79676d;
+      text-align: center;
+      font-size: 13px
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid #efe3df
+    }
+
+    .cart-item-image {
+      width: 76px;
+      height: 88px;
+      border-radius: 7px;
+      object-fit: cover
+    }
+
+    .cart-item-details {
+      display: grid;
+      align-content: center;
+      gap: 7px
+    }
+
+    .cart-item-name {
+      color: #482431;
+      font: 500 17px/1.2 'Cormorant Garamond', serif
+    }
+
+    .cart-item-price {
+      color: #a44f59;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .cart-quantity-control,
+    .cart-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border: 1px solid #e4d1cb;
+      border-radius: 5px;
+      background: #fffaf6;
+      color: #482431
+    }
+
+    .cart-quantity {
+      min-width: 18px;
+      color: #39262c;
+      text-align: center;
+      font-size: 11px
+    }
+
+    .cart-remove {
+      width: 28px;
+      margin-left: auto;
+      color: #a44f59;
+      font-size: 16px
+    }
+
+    .cart-summary {
+      padding-top: 18px;
+      border-top: 1px solid #ead9d6
+    }
+
+    .cart-subtotal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #482431;
+      font-size: 14px
+    }
+
+    .cart-subtotal strong {
+      font-size: 18px
+    }
+
+    .cart-summary p,
+    .cart-summary small {
+      display: block;
+      margin-top: 9px;
+      color: #79676d;
+      font-size: 10px;
+      line-height: 1.5
+    }
+
+    .cart-buy-button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 5px;
+      background: #a44f59;
+      color: #fffaf6;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px
+    }
+
+    .cart-buy-button:hover:not(:disabled) {
+      background: #482431
+    }
+
+    .cart-buy-button:disabled {
+      cursor: not-allowed;
+      opacity: .48
+    }
+
+    .cart-summary small {
+      text-align: center
+    }
+
+    body.cart-open {
+      overflow: hidden
+    }
+
+    @media(max-width:900px) {
+      .collection .product-grid {
+        gap: 16px
+      }
+    }
+
+    @media(max-width:650px) {
+      .collection .product-grid {
+        gap: 14px 10px
+      }
+
+      .collection .product-image {
+        aspect-ratio: 1.05 / 1
+      }
+
+      .collection .product-info {
+        padding: 10px
+      }
+
+      .collection .product-info h3 {
+        font-size: 14px
+      }
+
+      .collection .add-cart {
+        min-width: 68px;
+        padding: 8px 10px;
+        font-size: 8px
+      }
+
+      .cart-drawer {
+        padding: 20px
+      }
+    }
+  </style>
+
+  <style id="global-button-and-paragraph-style">
+    button,
+    .btn,
+    .outline-btn,
+    .book-btn {
+      border-radius: 999px !important
+    }
+
+    p {
+      font-size: 14px !important;
+      font-weight: 500 !important
+    }
+
+    @media(max-width:650px) {
+      .site-header .brand {
+        order: 1;
+        margin-right: auto
+      }
+
+      .site-header .head-actions {
+        order: 2
+      }
+
+      .site-header .menu-toggle {
+        order: 3;
+        margin-left: 12px
+      }
+    }
+
+    .offer {
+      aspect-ratio: 2.77 / 1;
+      min-height: 330px;
+      background:
+        linear-gradient(90deg, rgba(72, 36, 49, .88) 0%, rgba(72, 36, 49, .68) 28%, rgba(72, 36, 49, .2) 62%, rgba(72, 36, 49, .04) 100%),
+        url('offer-indian-jewellery-banner.png') right 42%/cover no-repeat !important
+    }
+
+    .offer:after {
+      display: none
+    }
+
+    .offer>div:first-child {
+      max-width: 430px
+    }
+
+    @media(max-width:650px) {
+      .offer {
+        min-height: 0;
+        aspect-ratio: auto;
+        padding-top: calc(31vw + 18px);
+        background: #482431 url('offer-indian-jewellery-banner.png') center top/100% auto no-repeat !important
+      }
+    }
+
+    :is(h1, h2, h3, h4, p, span, b, strong, small, label, li, button,
+      .eyebrow, .brand, .nav a, .btn, .outline-btn, .book-btn, .stat,
+      .product-label, .price, .moments-note, .contact-line, .footer-brand,
+      .footer-grid a, .red-strip, .copyright, .toast, .cart-eyebrow,
+      .cart-empty, .cart-subtotal, .cart-item-name, .cart-item-price) {
+      animation: pageTextReveal .7s ease-out both
+    }
+
+    @keyframes pageTextReveal {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      :is(h1, h2, h3, h4, p, span, b, strong, small, label, li, button,
+        .eyebrow, .brand, .nav a, .btn, .outline-btn, .book-btn, .stat,
+        .product-label, .price, .moments-note, .contact-line, .footer-brand,
+        .footer-grid a, .red-strip, .copyright, .toast, .cart-eyebrow,
+        .cart-empty, .cart-subtotal, .cart-item-name, .cart-item-price) {
+        animation: none;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Jewellery</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="#home">Home</a><a href="#categories">Collections</a><a href="#shop">Shop</a><a href="#story">Our
+        Story</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions"><button class="icon-btn" aria-label="Wishlist">♡<span class="count"
+          id="wishCount">0</span></button><button class="icon-btn" id="cartToggle" aria-label="Open shopping bag"
+          aria-controls="cartDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 8h14l1 13H4L5 8Z"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+          </svg><span class="count" id="cartCount">0</span></button><a
+        class="book-btn" href="#appointment">Book a Visit</a></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Indian jewellery for every celebration</div>
+        <h1>Tradition in<br><span>Every Detail.</span></h1>
+        <p>Discover Indian-inspired jewellery for everyday wear, festive gatherings and wedding celebrations. From
+          graceful jhumkas to statement necklaces, find a style that feels like you.</p>
+        <div class="hero-buttons"><a class="btn" href="#shop">Explore Collection</a><a class="outline-btn"
+            href="#story">Our Story&nbsp; ↗</a></div>
+        <div class="hero-stats">
+          <div class="stat"><strong>Daily</strong><small>Wearable styles</small></div>
+          <div class="stat"><strong>Festive</strong><small>For special occasions</small></div>
+          <div class="stat"><strong>Indian</strong><small>Heritage-inspired designs</small></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section categories-section" id="categories">
+      <div class="section-head">
+        <div class="eyebrow">Explore Indian-inspired styles</div>
+        <h2>Browse by <span>Category</span></h2>
+        <p>Discover traditional silhouettes and modern jewellery for every occasion.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="#shop" data-jump="necklaces"><img
+            src="https://i.pinimg.com/1200x/e6/f5/1f/e6f51faa6952253fae624b050def790b.jpg" alt="Necklaces">
+          <h3>Kundan Necklaces</h3><small>Explore collection</small>
+        </a>
+        <a class="category-card" href="#shop" data-jump="earrings"><img
+            src="https://i.pinimg.com/736x/2a/69/c0/2a69c0e9a611d6b35710879b671995a3.jpg" alt="Earrings">
+          <h3>Jhumkas & Chandbalis</h3><small>Explore collection</small>
+        </a>
+        <a class="category-card" href="#shop" data-jump="rings"><img
+            src="https://i.pinimg.com/736x/f1/ae/31/f1ae315820d76b12ee008ca9e8f401d3.jpg" alt="Rings">
+          <h3>Statement Rings</h3><small>Explore collection</small>
+        </a>
+        <a class="category-card" href="#shop" data-jump="bracelets"><img
+            src="https://i.pinimg.com/736x/a1/0a/1b/a10a1b0864c548e0a53c3e29a574c00e.jpg" alt="Bracelets">
+          <h3>Bangles & Kadas</h3><small>Explore collection</small>
+        </a>
+        <a class="category-card" href="#shop" data-jump="sets"><img
+            src="https://i.pinimg.com/736x/8c/7d/96/8c7d966570a9d3b6043656c93d709d3b.jpg" alt="Jewellery sets">
+          <h3>Bridal Sets</h3><small>Explore collection</small>
+        </a>
+        <a class="category-card" href="#shop" data-jump="all"><img
+            src="https://i.pinimg.com/1200x/bd/26/2f/bd262f04918d6ae3441a82edcd7dd551.jpg" alt="New arrivals">
+          <h3>Festive Arrivals</h3><small>Explore collection</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="intro">
+        <div class="intro-images">
+          <video class="intro-video" autoplay muted loop playsinline controls
+            aria-label="Indian jewellery video">
+            <source src="../../kashmir/kasmir.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="intro-copy">
+          <div class="eyebrow">Inspired by India's jewellery heritage</div>
+          <h2>Discover Indian <span>Jewellery</span></h2>
+          <p>Explore jewellery inspired by India's rich traditions—from graceful jhumkas and festive necklaces to
+            statement pieces for weddings, celebrations and everyday wear.</p>
+          <div class="feature-list">
+            <div class="feature"><i>✦</i>
+              <div><b>Heritage-Inspired Details</b><small>Traditional motifs meet a contemporary look.</small></div>
+            </div>
+            <div class="feature"><i>◇</i>
+              <div><b>For Every Occasion</b><small>From daily wear to festive celebrations.</small></div>
+            </div>
+            <div class="feature"><i>♡</i>
+              <div><b>Personal Styling</b><small>Find jhumkas, necklaces and sets for your look.</small></div>
+            </div>
+          </div><a href="#story" class="btn">Discover Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection" id="shop">
+      <div class="section-head">
+        <div class="eyebrow">Inspired by India's jewellery traditions</div>
+        <h2>Indian-Inspired <span>Collection</span></h2>
+        <p>Explore occasion-ready designs, festive favourites and everyday accents.</p>
+      </div>
+      <div class="filters"><button class="filter active" data-filter="all">All Jewellery</button><button class="filter"
+          data-filter="necklaces">Necklaces</button><button class="filter"
+          data-filter="earrings">Earrings</button><button class="filter" data-filter="rings">Rings</button><button
+          class="filter" data-filter="bracelets">Bracelets</button></div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-category="necklaces">
+          <div class="product-image"><img
+              src="https://i.pinimg.com/1200x/fe/2a/ef/fe2aef2f57f9f8564843ed0c7c837d8a.jpg"
+              alt="Layered gold necklace"><span class="product-label">BESTSELLER</span><button class="wish"
+              aria-label="Add to wishlist">♡</button></div>
+          <div class="product-info">
+            <h3>Kundan-Inspired Necklace</h3>
+            <p>A heritage-inspired style for festive looks</p>
+            <div class="product-bottom"><span class="price">₹4,850</span><button class="add-cart">ADD +</button></div>
+          </div>
+        </article>
+        <article class="product-card" data-category="earrings">
+          <div class="product-image"><img
+              src="https://i.pinimg.com/1200x/ef/d3/c5/efd3c5837de6d8a2607763da2e359516.jpg"
+              alt="Statement earrings"><button class="wish" aria-label="Add to wishlist">♡</button></div>
+          <div class="product-info">
+            <h3>Jhumka Pearl Drops</h3>
+            <p>A classic Indian silhouette for celebrations</p>
+            <div class="product-bottom"><span class="price">₹3,250</span><button class="add-cart">ADD +</button></div>
+          </div>
+        </article>
+        <article class="product-card" data-category="rings">
+          <div class="product-image">
+            <img src="https://i.pinimg.com/1200x/d9/bd/6d/d9bd6d34d3d0f80bce4bf196a4e8c497.jpg"
+              alt="Diamond ring"><span class="product-label">NEW</span><button class="wish"
+              aria-label="Add to wishlist">♡</button></div>
+          <div class="product-info">
+            <h3>Polki-Inspired Ring</h3>
+            <p>A statement style for special occasions</p>
+            <div class="product-bottom"><span class="price">₹5,600</span><button class="add-cart">ADD +</button></div>
+          </div>
+        </article>
+        <article class="product-card" data-category="bracelets">
+          <div class="product-image"><img src="https://i.pinimg.com/736x/a5/51/f0/a551f095f0fc0a358a6f3239e264f320.jpg"
+              alt="Gold bracelet"><button class="wish" aria-label="Add to wishlist">♡</button></div>
+          <div class="product-info">
+            <h3>Traditional Motif Kada</h3>
+            <p>Indian-inspired detail for everyday styling</p>
+            <div class="product-bottom"><span class="price">₹2,950</span><button class="add-cart">ADD +</button></div>
+          </div>
+        </article>
+        <article class="product-card" data-category="necklaces">
+          <div class="product-image"><img src="https://i.pinimg.com/736x/03/ff/91/03ff91239bf0129d0cb5bbba2efeaa41.jpg"
+              alt="Pendant necklace"><button class="wish" aria-label="Add to wishlist">♡</button></div>
+          <div class="product-info">
+            <h3>Lotus Motif Pendant</h3>
+            <p>A delicate pendant with an Indian-inspired touch</p>
+            <div class="product-bottom"><span class="price">₹3,750</span><button class="add-cart">ADD +</button></div>
+          </div>
+        </article>
+        <article class="product-card" data-category="rings">
+          <div class="product-image"><img src="https://i.pinimg.com/1200x/a7/67/c9/a767c9d628c3dd674769925a818b07be.jpg"
+              alt="Gold ring"><span class="product-label">LIMITED</span><button class="wish"
+              aria-label="Add to wishlist">♡</button></div>
+          <div class="product-info">
+            <h3>Meenakari-Inspired Ring</h3>
+            <p>A colourful accent inspired by Indian design</p>
+            <div class="product-bottom"><span class="price">₹4,200</span><button class="add-cart">ADD +</button></div>
+          </div>
+        </article>
+      </div>
+      <div class="center"><a href="#appointment" class="btn">View All Collections</a></div>
+    </section>
+
+    <section class="offer">
+      <div>
+        <div class="eyebrow" style="color:#d8bc82">A little something for the festive season</div>
+        <h2>Celebrate in style<br>with <span>20% off.</span></h2>
+        <p>Explore Indian-inspired pieces for gatherings, gifting and special occasions.</p><a href="#shop" class="btn">Shop the Festive Edit</a>
+      </div>
+    </section>
+
+    <section class="section moments-section">
+      <div class="moments-intro">
+        <div class="eyebrow">Jewellery for every Indian celebration</div>
+        <h2>Find a style for <span>your occasion.</span></h2>
+        <p>From everyday accents to Diwali gatherings and wedding celebrations, discover Indian-inspired jewellery for
+          moments worth remembering.</p>
+        <a href="#shop" class="btn">Explore Indian Styles</a>
+        <div class="moments-note"><span>INDIAN JEWELLERY EDIT</span> Heritage-inspired details for your moments.</div>
+      </div>
+      <div class="moments-grid">
+        <a class="moment-tile moment-tile-featured" href="#shop" data-jump="necklaces">
+          <img src="Diamond.png"
+            alt="Delicate gold necklace for everyday wear">
+          <span class="moment-index">01 / EVERYDAY</span>
+          <span class="moment-caption"><small>THE DAILY SIGNATURE</small><strong>Little details. Lasting glow.</strong></span>
+        </a>
+        <a class="moment-tile" href="#shop" data-jump="earrings">
+          <img src="necklaces.png"
+            alt="Elegant earrings for special occasions">
+          <span class="moment-index">02 / FESTIVE</span>
+          <span class="moment-caption"><small>FOR DIWALI & CELEBRATIONS</small><strong>Bring on the festivities.</strong></span>
+        </a>
+        <a class="moment-tile" href="#shop" data-jump="rings">
+          <img src="https://i.pinimg.com/736x/bb/18/67/bb1867d1ef83601b75ef97d8007b2385.jpg"
+            alt="Fine jewellery ring for a meaningful gift">
+          <span class="moment-index">03 / WEDDING</span>
+          <span class="moment-caption"><small>FOR THE BIG DAY</small><strong>A keepsake for celebrations.</strong></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="story">
+        <div>
+          <div class="eyebrow">Inspired by India's jewellery heritage</div>
+          <h2>A Story of <span style="color:var(--red)">Beauty & Tradition.</span></h2>
+          <p>Indian jewellery carries stories through its motifs, colours and silhouettes. Our collection celebrates
+            that heritage with styles inspired by traditional adornment and made to feel at home in today's wardrobe.</p>
+          <p>From festive jhumkas and statement necklaces to everyday accents, discover designs to wear your way for
+            family gatherings, celebrations and meaningful moments.</p>
+          <div class="story-points">
+            <div class="story-point"><b>01 — Indian Motifs</b><span>Heritage-inspired details for modern looks.</span></div>
+            <div class="story-point"><b>02 — Your Occasion</b><span>Styles for everyday wear and celebrations.</span></div>
+          </div><a href="#appointment" class="btn" style="margin-top:20px">Know More</a>
+        </div>
+        <div class="story-image-wrap">
+          <img class="story-image" src="image.png"
+            alt="Jewellery design process">
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft">
+      <div class="section-head">
+        <div class="eyebrow">Details rooted in Indian tradition</div>
+        <h2>Indian Jewellery <span>Inspiration.</span></h2>
+        <p>Explore familiar motifs and silhouettes reimagined for today's style.</p>
+      </div>
+      <div class="craft-grid">
+        <div class="craft-card"><img src="https://i.pinimg.com/736x/62/5e/db/625edbeb21aa116e8648f2913104bd4a.jpg"
+            alt="Jewellery craftsmanship">
+          <h3>Kundan-Inspired</h3>
+          <p>A regal look inspired by traditional Indian adornment.</p>
+        </div>
+        <div class="craft-card"><img src="https://i.pinimg.com/736x/6c/ac/c7/6cacc79c00e4a9d026df9b1bf1515440.jpg"
+            alt="Jewellery design">
+          <h3>Jhumka Silhouettes</h3>
+          <p>A much-loved earring shape for festive and occasion wear.</p>
+        </div>
+        <div class="craft-card"><img src="https://i.pinimg.com/1200x/25/cb/90/25cb90a9818eb8e2065ae4cace7c30c2.jpg"
+            alt="Ring craftsmanship">
+          <h3>Meenakari-Inspired</h3>
+          <p>Colourful design inspiration drawn from Indian craft traditions.</p>
+        </div>
+        <div class="craft-card"><img src="https://i.pinimg.com/1200x/1b/97/03/1b9703a6b2bc20dc8e8aca6ee9c51205.jpg"
+            alt="Necklace collection">
+          <h3>Temple Motifs</h3>
+          <p>Traditional forms for celebrations and meaningful moments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why">
+      <div class="section-head">
+        <div class="eyebrow" style="color:#d8bc82">The Jewellery edit</div>
+        <h2>Made for <span>Your Moments.</span></h2>
+        <p>Indian-inspired styles for everyday wear, festive dressing and gifting.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><i>✧</i>
+          <h3>Heritage-Inspired Styles</h3>
+          <p>Explore jhumkas, necklaces and statement pieces inspired by Indian jewellery traditions.</p>
+        </div>
+        <div class="why-card"><i>♡</i>
+          <h3>For Every Occasion</h3>
+          <p>Find jewellery ideas for festive gatherings, weddings, thoughtful gifts and everyday looks.</p>
+        </div>
+        <div class="why-card"><i>◇</i>
+          <h3>Easy to Explore</h3>
+          <p>Browse by style and discover a piece that feels right for you or someone special.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews">
+      <div class="section-head">
+        <div class="eyebrow">Made for celebrations and everyday wear</div>
+        <h2>Indian Jewellery <span>Style Notes.</span></h2>
+        <p>Ideas for wearing Indian-inspired jewellery for festive moments and special occasions.</p>
+      </div>
+      <div class="review-grid">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>“My jhumkas were just right for a festive evening and easy to pair with my traditional outfit.”</p>
+          <div class="reviewer"><img class="avatar" src="https://i.pravatar.cc/80?img=47" alt="">
+            <div><b>Rhea Sharma</b><small>Verified Customer</small></div>
+          </div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>“I found a lovely jewellery gift for a family celebration. The design feels special and easy to wear.”</p>
+          <div class="reviewer"><img class="avatar" src="https://i.pravatar.cc/80?img=44" alt="">
+            <div><b>Ananya Mehta</b><small>Verified Customer</small></div>
+          </div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>“I found a necklace that works for family gatherings and everyday Indian wear alike.”</p>
+          <div class="reviewer"><img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="">
+            <div><b>Simran Kapoor</b><small>Verified Customer</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section appointment" id="appointment">
+      <div class="section-head">
+        <div class="eyebrow">Let's find your forever piece</div>
+        <h2>Plan Your <span>Jewellery Visit.</span></h2>
+        <p>Book a styling visit or enquire about Indian-inspired jewellery for your occasion.</p>
+      </div>
+      <div class="booking-wrap">
+        <div class="booking-info">
+          <h3>Find a style for your occasion.</h3>
+          <p>Tell us whether you're looking for festive jhumkas, a wedding set or everyday jewellery, and we'll get in
+            touch.</p>
+          <div class="contact-line">☎ &nbsp; +91 98765 43210</div>
+          <div class="contact-line">✉ &nbsp; hello@maisonelora.com</div>
+          <div class="contact-line">⌖ &nbsp; New Delhi, India</div>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <h3>Book your visit</h3>
+          <div class="form-grid">
+            <div class="field"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+            <div class="field"><label>Email Address</label><input type="email" placeholder="Your email" required></div>
+            <div class="field"><label>Phone Number</label><input type="tel" placeholder="+91" required></div>
+            <div class="field"><label>Interested In</label><select required>
+                <option value="">Choose a collection</option>
+                <option>Kundan-inspired necklaces</option>
+                <option>Jhumkas & chandbalis</option>
+                <option>Polki-inspired rings</option>
+                <option>Bangles & kadas</option>
+                <option>Festive or bridal styling</option>
+              </select></div>
+            <div class="field"><label>Preferred Date</label><input type="date" required></div>
+            <div class="field"><label>Preferred Time</label><select>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>02:00 PM</option>
+                <option>04:00 PM</option>
+                <option>06:00 PM</option>
+              </select></div>
+            <div class="field full"><label>Anything you'd like us to know?</label><textarea
+                placeholder="Tell us whether you're shopping for everyday, festive or bridal jewellery..."></textarea></div>
+          </div><button class="btn" type="submit">REQUEST A VISIT&nbsp; →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="cartTitle">
+    <div class="cart-drawer-header">
+      <div>
+        <span class="cart-eyebrow">YOUR JEWELLERY SELECTION</span>
+        <h2 id="cartTitle">Shopping Bag</h2>
+      </div>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close shopping bag">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Add an Indian-inspired piece to your bag.</p>
+    </div>
+    <div class="cart-summary">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <p>Delivery and payment details will be confirmed with your order.</p>
+      <button class="cart-buy-button" id="cartBuyButton" type="button" disabled>BUY NOW</button>
+      <small>Continue by sending your order request via email.</small>
+    </div>
+  </aside>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <div class="footer-brand">JEWELLERY</div>
+      <p>Indian-inspired jewellery for everyday style, festive moments and celebrations.</p>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h4>ABOUT JEWELLERY</h4>
+        <p>Explore Indian-inspired jhumkas, necklaces, rings and occasion styles for life's beautiful moments.
+        </p>
+        <div class="socials"><a href="#">f</a><a href="#">◎</a><a href="#">p</a></div>
+      </div>
+      <div>
+        <h4>QUICK LINKS</h4><a href="#home">Home</a><a href="#story">Our Story</a><a
+          href="#categories">Collections</a><a href="#shop">Shop All</a><a href="#appointment">Contact</a>
+      </div>
+      <div>
+        <h4>HELP & SUPPORT</h4><a href="#">Shipping Information</a><a href="#">Returns & Exchange</a><a href="#">Care
+          Guide</a><a href="#">Privacy Policy</a><a href="#">FAQs</a>
+      </div>
+      <div>
+        <h4>GET IN TOUCH</h4>
+        <p>New Delhi, India</p>
+        <p>+91 98765 43210</p>
+        <p>hello@maisonelora.com</p>
+        <p>Mon – Sat: 10 AM – 7 PM</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 JEWELLERY. ALL RIGHTS RESERVED.</div>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script>
+    const menuToggle = document.getElementById('menuToggle'), nav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => { nav.classList.toggle('open'); menuToggle.textContent = nav.classList.contains('open') ? '×' : '☰' });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuToggle.textContent = '☰' }));
+    let wishlist = 0, toastTimer;
+    const toast = document.getElementById('toast');
+    const cartToggle = document.getElementById('cartToggle');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartClose = document.getElementById('cartClose');
+    const cartList = document.getElementById('cartItems');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const cartBuyButton = document.getElementById('cartBuyButton');
+    const cartItems = [];
+    function notify(msg) { toast.textContent = msg; toast.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.style.display = 'none', 2200) }
+    function formatCurrency(amount) { return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount) }
+    function setCartOpen(isOpen) {
+      cartDrawer.classList.toggle('is-open', isOpen);
+      cartBackdrop.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('cart-open', isOpen);
+      cartDrawer.setAttribute('aria-hidden', String(!isOpen));
+      cartToggle.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) cartClose.focus();
+      else cartToggle.focus();
+    }
+    function renderCart() {
+      cartList.replaceChildren();
+      if (cartItems.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.className = 'cart-empty';
+        emptyMessage.textContent = 'Add an Indian-inspired piece to your bag.';
+        cartList.appendChild(emptyMessage);
+      }
+
+      let itemCount = 0;
+      let total = 0;
+      cartItems.forEach((item, index) => {
+        itemCount += item.quantity;
+        total += item.price * item.quantity;
+        const row = document.createElement('article');
+        row.className = 'cart-item';
+
+        const image = document.createElement('img');
+        image.className = 'cart-item-image';
+        image.src = item.image;
+        image.alt = item.name;
+        row.appendChild(image);
+
+        const details = document.createElement('div');
+        details.className = 'cart-item-details';
+        const name = document.createElement('h3');
+        name.className = 'cart-item-name';
+        name.textContent = item.name;
+        details.appendChild(name);
+        const price = document.createElement('p');
+        price.className = 'cart-item-price';
+        price.textContent = formatCurrency(item.price);
+        details.appendChild(price);
+
+        const controls = document.createElement('div');
+        controls.className = 'cart-item-controls';
+        const decreaseButton = document.createElement('button');
+        decreaseButton.type = 'button';
+        decreaseButton.className = 'cart-quantity-control';
+        decreaseButton.dataset.cartAction = 'decrease';
+        decreaseButton.dataset.itemIndex = String(index);
+        decreaseButton.setAttribute('aria-label', 'Decrease quantity');
+        decreaseButton.textContent = '−';
+        controls.appendChild(decreaseButton);
+
+        const quantity = document.createElement('span');
+        quantity.className = 'cart-quantity';
+        quantity.textContent = String(item.quantity);
+        controls.appendChild(quantity);
+
+        const increaseButton = document.createElement('button');
+        increaseButton.type = 'button';
+        increaseButton.className = 'cart-quantity-control';
+        increaseButton.dataset.cartAction = 'increase';
+        increaseButton.dataset.itemIndex = String(index);
+        increaseButton.setAttribute('aria-label', 'Increase quantity');
+        increaseButton.textContent = '+';
+        controls.appendChild(increaseButton);
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'cart-remove';
+        removeButton.dataset.cartAction = 'remove';
+        removeButton.dataset.itemIndex = String(index);
+        removeButton.setAttribute('aria-label', `Remove ${item.name}`);
+        removeButton.textContent = '×';
+        controls.appendChild(removeButton);
+        details.appendChild(controls);
+        row.appendChild(details);
+        cartList.appendChild(row);
+      });
+
+      document.getElementById('cartCount').textContent = String(itemCount);
+      cartSubtotal.textContent = formatCurrency(total);
+      cartBuyButton.disabled = cartItems.length === 0;
+      cartBuyButton.textContent = cartItems.length ? `BUY NOW · ${formatCurrency(total)}` : 'BUY NOW';
+    }
+    cartToggle.addEventListener('click', () => setCartOpen(!cartDrawer.classList.contains('is-open')));
+    cartClose.addEventListener('click', () => setCartOpen(false));
+    cartBackdrop.addEventListener('click', () => setCartOpen(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && cartDrawer.classList.contains('is-open')) setCartOpen(false);
+    });
+    cartList.addEventListener('click', event => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const actionButton = target.closest('[data-cart-action]');
+      if (!actionButton) return;
+      const index = Number(actionButton.dataset.itemIndex);
+      if (!Number.isInteger(index) || index < 0 || index >= cartItems.length) return;
+
+      const item = cartItems[index];
+      if (actionButton.dataset.cartAction === 'increase') item.quantity += 1;
+      else if (actionButton.dataset.cartAction === 'decrease') item.quantity -= 1;
+      else if (actionButton.dataset.cartAction === 'remove') item.quantity = 0;
+      if (item.quantity <= 0) cartItems.splice(index, 1);
+      renderCart();
+    });
+    document.querySelectorAll('.add-cart').forEach(button => button.addEventListener('click', () => {
+      const card = button.closest('.product-card');
+      const nameElement = card && card.querySelector('.product-info h3');
+      const priceElement = card && card.querySelector('.price');
+      const imageElement = card && card.querySelector('.product-image img');
+      const price = priceElement ? Number(priceElement.textContent.replace(/[^\d]/g, '')) : 0;
+      if (!nameElement || !imageElement || !Number.isFinite(price) || price <= 0) {
+        notify('Unable to add this item. Please check its product details.');
+        return;
+      }
+
+      const name = nameElement.textContent.trim();
+      const existingItem = cartItems.find(item => item.name === name);
+      if (existingItem) existingItem.quantity += 1;
+      else cartItems.push({ name, price, image: imageElement.currentSrc || imageElement.src, quantity: 1 });
+      renderCart();
+      notify(`${name} added to your shopping bag.`);
+    }));
+    cartBuyButton.addEventListener('click', () => {
+      if (cartItems.length === 0) return;
+      const orderLines = cartItems.map(item => `${item.name} x ${item.quantity} — ${formatCurrency(item.price * item.quantity)}`);
+      const subject = encodeURIComponent('Jewellery order request');
+      const body = encodeURIComponent(`Hello Jewellery,\n\nI would like to order:\n${orderLines.join('\n')}\n\nSubtotal: ${cartSubtotal.textContent}\n\nPlease confirm availability and payment details.`);
+      window.location.href = `mailto:hello@maisonelora.com?subject=${subject}&body=${body}`;
+    });
+    renderCart();
+    document.querySelectorAll('.wish').forEach(btn => btn.addEventListener('click', () => { btn.classList.toggle('active'); btn.textContent = btn.classList.contains('active') ? '♥' : '♡'; wishlist += btn.classList.contains('active') ? 1 : -1; document.getElementById('wishCount').textContent = wishlist; notify(btn.classList.contains('active') ? 'Added to wishlist' : 'Removed from wishlist') }));
+    document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => { document.querySelector('.filter.active').classList.remove('active'); btn.classList.add('active'); const f = btn.dataset.filter; document.querySelectorAll('.product-card').forEach(card => card.style.display = f === 'all' || card.dataset.category === f ? 'block' : 'none') }));
+    document.querySelectorAll('[data-jump]').forEach(card => card.addEventListener('click', () => { const f = card.dataset.jump; document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.filter === f)); document.querySelectorAll('.product-card').forEach(p => p.style.display = f === 'all' || p.dataset.category === f ? 'block' : 'none') }));
+    document.getElementById('bookingForm').addEventListener('submit', e => { e.preventDefault(); notify('Thank you! Your visit request has been received.'); e.target.reset() });
+  </script>
+</body>
+
+</html>
